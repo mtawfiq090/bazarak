@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازارک | تبلیغات ایران و افغانستان</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--brand:#176b55;--brand2:#e8f4ef;--line:#e7eaf0;--bg:#f6f8fa;--gold:#f3b544}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:14px 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--brand)}.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}
+button,.btn{border:0;border-radius:11px;padding:11px 16px;font:inherit;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none}
+button.secondary,.btn.secondary{background:var(--brand2);color:var(--brand)}button.gold{background:var(--gold);color:#30220a}
+.hero{background:linear-gradient(120deg,#0d5845,#25856b);color:white;border-radius:20px;padding:28px;margin:22px 0}
+.hero h1{margin:0 0 10px;font-size:26px}.hero p{margin:0 0 18px;color:#e3f3ed;line-height:1.9}
+.row{display:flex;gap:9px;flex-wrap:wrap}.field{padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;min-width:0}
+.hero .field{flex:1;min-width:170px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.cat,.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}
+.cat{cursor:pointer;text-align:center;font-weight:700;transition:.15s}.cat.selected{border:2px solid var(--brand);background:var(--brand2);color:var(--brand)}.cat span{display:block;font-size:25px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.card h3{margin:8px 0}.meta{color:var(--muted);font-size:12px;line-height:1.9}.tag{display:inline-block;background:var(--brand2);color:var(--brand);padding:5px 9px;border-radius:20px;font-size:11px}
+.price{font-weight:800;color:var(--brand);margin:10px 0}.empty{color:var(--muted);padding:25px;text-align:center;background:#fff;border:1px dashed #ccd3dc;border-radius:14px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:30px}
+.modal{display:none;position:fixed;inset:0;background:#10182899;z-index:10;padding:18px;overflow:auto}.modal.show{display:block}
+.dialog{max-width:560px;margin:30px auto;background:#fff;border-radius:18px;padding:22px}.dialog h2{margin-top:0}
+form{display:grid;gap:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:#475467}.fieldwrap{display:grid;gap:6px}.wide{grid-column:1/-1}
+.notice{background:#fff8e7;border:1px solid #f5dfad;padding:12px;border-radius:11px;font-size:12px;line-height:1.8;color:#75520d}
+.admin{display:none}.admin.show{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.adminitem{border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0;background:#fff}
+@media(max-width:550px){.hero h1{font-size:21px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top .actions{width:100%;display:flex}.top .actions button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="logo">بازارک <small>بازار تبلیغات ایران و افغانستان</small></div>
+ <div class="actions row"><button class="secondary" onclick="openModal('loginModal')">ورود / ثبت‌نام</button><button onclick="openModal('adModal')">＋ ثبت تبلیغ</button></div>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <h1>هر کسب‌وکار، یک فرصت دیده‌شدن</h1>
+  <p>تبلیغات فروشگاه‌ها، شرکت‌ها، محصولات و خدمات را در ایران و افغانستان پیدا کنید یا رایگان ثبت کنید.</p>
+  <div class="row">
+   <select id="countrySearch" class="field"><option value="">همه کشورها</option><option>ایران</option><option>افغانستان</option></select>
+   <input id="search" class="field" placeholder="دنبال چه چیزی هستید؟">
+   <button class="gold" onclick="renderAds()">جست‌وجو</button>
+  </div>
+ </section>
+ <div class="section-title"><h2>دسته‌بندی‌ها</h2></div>
+ <section class="grid" id="categories">
+  <div class="cat" onclick="filterCat('بازرگانی')"><span>🏢</span>بازرگانی</div>
+  <div class="cat" onclick="filterCat('فروشگاه')"><span>🛍️</span>فروشگاه‌ها</div>
+  <div class="cat" onclick="filterCat('املاک')"><span>🏠</span>املاک</div>
+  <div class="cat" onclick="filterCat('خودرو')"><span>🚗</span>خودرو</div>
+  <div class="cat" onclick="filterCat('استخدام')"><span>💼</span>استخدام</div>
+  <div class="cat" onclick="filterCat('خدمات')"><span>🧰</span>خدمات</div>
+  <div class="cat" onclick="filterCat('دیجیتال')"><span>📱</span>کالاهای دیجیتال</div>
+  <div class="cat" onclick="filterCat('آموزش')"><span>📚</span>آموزش</div>
+ </section>
+ <div class="section-title"><h2>تبلیغات منتشرشده</h2><button class="secondary" onclick="selectedCategory='';document.getElementById('search').value='';renderAds()">نمایش همه</button></div>
+ <section id="ads" class="cards"></section>
+ <section class="panel admin" id="adminPanel" style="margin-top:28px">
+  <div class="section-title"><h2>مدیریت بازارک</h2><button class="secondary" onclick="toggleAdmin(false)">بستن</button></div>
+  <p class="meta">داشبورد آزمایشی مدیریت تبلیغات؛ اطلاعات فعلاً فقط در همین مرورگر ذخیره می‌شود.</p>
+  <div class="grid" style="margin:15px 0">
+   <div class="cat"><span id="statAll">0</span>کل تبلیغات</div>
+   <div class="cat"><span id="statPending">0</span>در انتظار تأیید</div>
+   <div class="cat"><span id="statLive">0</span>منتشرشده</div>
+   <div class="cat"><span id="statPaid">0</span>تبلیغات پولی</div>
+  </div>
+  <div class="tabs">
+   <button onclick="setAdminFilter('all')">همه</button>
+   <button class="secondary" onclick="setAdminFilter('pending')">در انتظار تأیید</button>
+   <button class="secondary" onclick="setAdminFilter('published')">منتشرشده</button>
+  </div>
+  <div id="pending"></div>
+ </section>
+ <div class="notice" style="margin-top:22px">این نسخه، پیش‌نمایش توسعه‌یافته بازارک است. داشبورد آمار، فهرست تبلیغات، تأیید و حذف آگهی‌ها به‌صورت آزمایشی کار می‌کند. هنوز ورود امن مدیر، حساب واقعی کاربران، ذخیره‌سازی آنلاین و درگاه پرداخت متصل نشده‌اند.</div>
+</main>
+<footer>بازارک © نسخه نمایشی اولیه — برای ایران 🇮🇷 و افغانستان 🇦🇫</footer>
+
+<div class="modal" id="adModal"><div class="dialog">
+ <div class="section-title"><h2>ثبت تبلیغ جدید</h2><button class="secondary" onclick="closeModal('adModal')">✕</button></div>
+ <form id="adForm">
+  <div class="formgrid">
+   <div class="fieldwrap"><label>عنوان تبلیغ</label><input class="field" name="title" required maxlength="70" placeholder="مثلاً فروشگاه لوازم خانگی"></div>
+   <div class="fieldwrap"><label>کشور</label><select class="field" name="country"><option>ایران</option><option>افغانستان</option></select></div>
+   <div class="fieldwrap"><label>شهر</label><input class="field" name="city" required placeholder="نام شهر"></div>
+   <div class="fieldwrap"><label>دسته‌بندی</label><select class="field" name="category"><option>بازرگانی</option><option>فروشگاه</option><option>املاک</option><option>خودرو</option><option>استخدام</option><option>خدمات</option><option>دیجیتال</option><option>آموزش</option></select></div>
+   <div class="fieldwrap wide"><label>توضیحات</label><textarea class="field" name="description" rows="3" required placeholder="جزئیات تبلیغ را بنویسید"></textarea></div>
+   <div class="fieldwrap"><label>شماره تماس / واتساپ</label><input class="field" name="phone" required placeholder="شماره تماس"></div>
+   <div class="fieldwrap"><label>نوع انتشار</label><select class="field" name="type" id="adType"><option value="free">رایگان — نیازمند تأیید مدیر</option><option value="paid">پولی — پس از پرداخت موفق، انتشار خودکار</option></select></div>
+  </div>
+  <div class="notice">در این پیش‌نمایش، آگهی پولی فقط به‌صورت آزمایشی منتشر می‌شود و هیچ پولی دریافت نمی‌شود. در نسخه واقعی باید پرداخت آنلاین تأیید شود.</div>
+  <button type="submit">ثبت تبلیغ</button>
+ </form>
+</div></div>
+
+<div class="modal" id="loginModal"><div class="dialog">
+ <div class="section-title"><h2>ورود / ثبت‌نام</h2><button class="secondary" onclick="closeModal('loginModal')">✕</button></div>
+ <p>در نسخه نهایی کاربران با شماره موبایل و کد یک‌بارمصرف وارد می‌شوند.</p>
+ <div class="fieldwrap"><label>شماره موبایل</label><input class="field" placeholder="شماره موبایل"></div>
+ <button onclick="alert('ورود پیامکی در نسخه آزمایشی فعال نیست و باید به سامانه پیامک متصل شود.')">ادامه</button>
+ <p class="meta">برای آزمایش پنل مدیر، دکمه زیر را بزنید:</p><button class="secondary" onclick="closeModal('loginModal');toggleAdmin(true)">نمایش پنل مدیریت نمونه</button>
+</div></div>
+
+<script>
+const demo=[
+ {id:1,title:'پخش عمده مواد غذایی',country:'ایران',city:'تهران',category:'بازرگانی',description:'پخش عمده محصولات غذایی و همکاری با فروشگاه‌ها.',phone:'09120000000',type:'paid',status:'published'},
+ {id:2,title:'خدمات طراحی و چاپ',country:'افغانستان',city:'کابل',category:'خدمات',description:'طراحی لوگو، کارت ویزیت و چاپ تبلیغاتی.',phone:'0700000000',type:'free',status:'published'}
+];
+let ads=JSON.parse(localStorage.getItem('bazarakAds')||'null')||demo;
+let selectedCategory='';
+function save(){localStorage.setItem('bazarakAds',JSON.stringify(ads))}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function filterCat(cat){
+ selectedCategory=cat;
+ document.querySelectorAll('.cat').forEach(el=>el.classList.remove('selected'));
+ if(cat){
+  const btn=[...document.querySelectorAll('#categories .cat')].find(el=>el.textContent.trim()===cat || el.textContent.trim().includes(cat));
+  if(btn) btn.classList.add('selected');
+ }
+ renderAds();
+ document.getElementById('ads').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderAds(){
+ const q=document.getElementById('search').value.trim().toLowerCase(), c=document.getElementById('countrySearch').value;
+ const list=ads.filter(a=>a.status==='published'&&(!c||a.country===c)&&(!selectedCategory||a.category===selectedCategory)&&(!q||(a.title+a.description+a.category+a.city).toLowerCase().includes(q)));
+ document.getElementById('ads').innerHTML=list.length?list.map(a=>`<article class="card"><span class="tag">${a.category}</span> <span class="tag">${a.country}</span><h3>${esc(a.title)}</h3><div class="meta">📍 ${esc(a.city)} · ${a.type==='paid'?'تبلیغ ویژه':'تبلیغ رایگان'}</div><p>${esc(a.description)}</p><div class="meta">تماس: ${esc(a.phone)}</div><a class="btn" style="display:inline-block;margin-top:12px" href="https://wa.me/${a.phone.replace(/\\D/g,'')}" target="_blank">تماس / واتساپ</a></article>`).join(''):'<div class="empty">فعلاً تبلیغی در این بخش وجود ندارد.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('adForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
+ const paid=d.type==='paid';
+ ads.unshift({...d,id:Date.now(),status:paid?'published':'pending'});save();renderAds();renderPending();e.target.reset();closeModal('adModal');
+ alert(paid?'تبلیغ پولی در این پیش‌نمایش به‌صورت آزمایشی منتشر شد.':'تبلیغ برای بررسی و تأیید مدیر ثبت شد.');
+});
+let adminFilter='all';
+function setAdminFilter(f){adminFilter=f;renderPending()}
+function renderPending(){
+ document.getElementById('statAll').textContent=ads.length;
+ document.getElementById('statPending').textContent=ads.filter(a=>a.status==='pending').length;
+ document.getElementById('statLive').textContent=ads.filter(a=>a.status==='published').length;
+ document.getElementById('statPaid').textContent=ads.filter(a=>a.type==='paid').length;
+ const p=ads.filter(a=>adminFilter==='all'||a.status===adminFilter);
+ document.getElementById('pending').innerHTML=p.length?p.map(a=>`<div class="adminitem"><b>${esc(a.title)}</b> <span class="tag">${a.status==='pending'?'در انتظار تأیید':'منتشرشده'}</span><div class="meta">${esc(a.country)}، ${esc(a.city)} — ${esc(a.category)} · ${a.type==='paid'?'پولی':'رایگان'}</div><p>${esc(a.description)}</p><div class="meta">تماس: ${esc(a.phone)}</div>${a.status==='pending'?`<button onclick="approve(${a.id})">تأیید و انتشار</button>`:''} <button class="secondary" onclick="reject(${a.id})">حذف تبلیغ</button></div>`).join(''):'<div class="empty">تبلیغی در این فهرست وجود ندارد.</div>';
+}
+function approve(id){let a=ads.find(x=>x.id===id);if(a){a.status='published';save();renderAds();renderPending()}}
+function reject(id){if(confirm('این تبلیغ حذف شود؟')){ads=ads.filter(x=>x.id!==id);save();renderAds();renderPending()}}
+function toggleAdmin(show){document.getElementById('adminPanel').classList.toggle('show',show);if(show){renderPending();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})}}
+renderAds();
+</script>
+</body></html>
